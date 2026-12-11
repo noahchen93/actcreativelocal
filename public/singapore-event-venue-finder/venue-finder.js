@@ -798,8 +798,12 @@
       const text = selected.length
         ? `Hi ACT Creative, I would like help reviewing these Singapore event venues:\n\n${venueNames}\n\nGuest count:\nEvent format:\nProduction needs:`
         : "Hi ACT Creative, I would like help shortlisting Singapore event venues.";
-      dom.shortlistWhatsapp.href =
-        `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
+      const href = `${WHATSAPP_BASE}?text=${encodeURIComponent(text)}`;
+      // Updating the selection must retain the public source context as well as
+      // the explicit WhatsApp channel. The attribution script may load first.
+      dom.shortlistWhatsapp.href = window.ACTInquiryAttribution
+        ? window.ACTInquiryAttribution.appendWhatsAppText(href)
+        : href;
     }
 
     renderCompare();

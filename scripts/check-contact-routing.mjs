@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { load } from 'cheerio';
+import vm from 'node:vm';
 import { normalizeEmailFirstAnchor } from './lib/contact-routing.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
@@ -37,7 +38,7 @@ for (const file of files) {
   for (const element of $('a[href]').toArray()) {
     const link = $(element);
     const href = link.attr('href').trim();
-    const label = `${link.text()} ${link.attr('aria-label') || ''}`;
+    const label = `${link.text()} ${link.attr('aria-label') || ''} ${link.attr('title') || ''}`;
     if (/^(?:\.{0,2}\/)+(?:mailto|tel):/i.test(href) || /^https?:\/\/actcreative\.net\/(?:mailto|tel):/i.test(href)) {
       fail(`Contact protocol incorrectly used as a website path: ${href}`);
     }
@@ -49,9 +50,50 @@ for (const file of files) {
     }
     if (/^https:\/\/wa\.me\//i.test(href)) {
       contacts++;
+      if (/\be-?mail\b|邮件|邮箱/i.test(label)) fail(`WhatsApp link labelled email: ${label.trim()}`);
       if (!/^https:\/\/wa\.me\/\d+(?:\?|$)/.test(href)) fail(`Invalid WhatsApp destination: ${href}`);
     }
   }
 }
+// Exercise the shipped attribution runtime, not only source HTML. Simulate
+// initial enhancement and a subsequent shortlist redraw without sending data.
+const finderFile = path.join(directory, 'singapore-event-venue-finder/index.html');
+const finder = load(fs.readFileSync(finderFile, 'utf8'))('[data-shortlist-whatsapp]');
+assert.equal(finder.attr('data-act-whatsapp-preserve'), 'true');
+const attrs = Object.fromEntries(Object.entries(finder.attr()));
+const handlers = {};
+const link = {
+  textContent: finder.text(),
+  dataset: { actWhatsappPreserve: 'true' },
+  getAttribute: key => attrs[key] || '',
+  setAttribute: (key, value) => { attrs[key] = value; },
+  removeAttribute: key => { delete attrs[key]; },
+  matches: () => true,
+  addEventListener: (name, fn) => { handlers[name] = fn; },
+};
+let ready, redraw;
+const events = [];
+const window = {
+  location: { href: 'https://actcreative.net/singapore-event-venue-finder/', origin: 'https://actcreative.net', pathname: '/singapore-event-venue-finder/', search: '', hash: '' },
+  sessionStorage: { getItem: () => null, setItem() {} },
+  va: (_kind, event) => events.push(event), dispatchEvent() {}, addEventListener() {}, setTimeout() {},
+};
+vm.runInNewContext(fs.readFileSync(path.join(root, 'public/inquiry-attribution.js'), 'utf8'), {
+  window, URL, URLSearchParams, Date,
+  CustomEvent: class {},
+  MutationObserver: class { constructor(fn) { redraw = fn; } observe() {} },
+  document: { referrer: '', title: 'Venue finder', readyState: 'loading', documentElement: { lang: 'en' }, body: { dataset: {} },
+    getElementById: () => ({}), querySelector: () => ({}), querySelectorAll: () => [link],
+    addEventListener: (_name, fn) => { ready = fn; } },
+});
+ready();
+assert.match(attrs.href, /^https:\/\/wa\.me\//);
+assert.match(link.textContent, /WhatsApp/);
+attrs.href = window.ACTInquiryAttribution.appendWhatsAppText('https://wa.me/6584515268?text=Selected%20venue');
+redraw();
+assert.match(new URL(attrs.href).searchParams.get('text'), /Selected venue[\s\S]*Website source/);
+handlers.click();
+assert.equal(events.find(event => event.name === 'Inquiry intent').data.channel, 'whatsapp');
+assert.equal(events.filter(event => event.name === 'Inquiry intent').length, 1);
 assert.equal(errors.length, 0, errors.join('\n'));
 console.log(`Contact routing checks passed: ${files.length} HTML files, ${contacts} contact links; protocol, wording, event-label and generator regression checks.`);

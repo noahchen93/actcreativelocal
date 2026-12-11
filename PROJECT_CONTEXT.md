@@ -205,6 +205,12 @@ Operations:
 
 ## Development History
 
+### 2026-12-11 contact-channel conflict fix (local, not deployed)
+
+- Venue finder shortlist now explicitly preserves WhatsApp. Previously the common attribution script changed its label/channel to email, while the venue script subsequently rewrote its href to WhatsApp, producing a load-order-dependent mismatch and potentially incorrect click attribution.
+- Shortlist redraws now use the public attribution helper when available, retaining selected venue names and source context. Existing separate email entry remains unchanged.
+- Contact checks cover both label/destination directions including title/aria labels, preservation markup and the shipped attribution runtime through initial enhancement, redraw and one WhatsApp intent event. Local browser verified empty and selected shortlist states without sending messages. Architecture, SEO and build checks passed. No commit or production deployment this turn.
+
 ### 2026-12-11 service positioning update (local, not deployed)
 
 - User approved production/booth and seasonal copy improvements and explicitly requested food trucks emphasize customization and procurement rather than rental. English/Chinese truck titles, descriptions, structured service metadata, hero and English inquiry draft now prioritize custom sourcing, purchase and delivery; existing URLs, Kombi references and one-to-two local-unit availability warning remain. Rental is a secondary limited option, not an owned guaranteed fleet.
