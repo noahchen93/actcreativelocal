@@ -1,7 +1,7 @@
 {
   "schemaVersion": "1.1",
   "format": "ACT Creative public service directory (site-specific JSON, not an agent protocol)",
-  "updated": "2026-11-23",
+  "updated": "2026-12-11",
   "publisher": {
     "name": "ACT Creative Pte. Ltd.",
     "url": "https://actcreative.net/",
@@ -414,21 +414,21 @@
         }
       },
       "projectFit": {
-        "en": "Mobile event units, Kombi vans and custom production",
-        "zh-Hans": "活动餐车、复古车与定制移动单元"
+        "en": "Custom mobile units, food truck sourcing and purchase",
+        "zh-Hans": "餐车与移动单元定制、采购及交付"
       },
       "pages": {
         "en": {
           "url": "https://actcreative.net/custom-food-truck-rental-singapore/",
-          "title": "Mobile Event Truck & Food Truck Rental Singapore",
-          "description": "Compare mobile event trucks, limited-stock food and retail units, and vintage Kombi vans in Singapore, with branding, delivery and custom-build support.",
-          "dateModified": "2026-09-14"
+          "title": "Custom Food Trucks Singapore | Sourcing & Purchase",
+          "description": "Custom food trucks, mobile retail units and Kombi-style activation concepts: China sourcing, layout, branding, production and Singapore delivery coordination.",
+          "dateModified": "2026-12-11"
         },
         "zh-Hans": {
           "url": "https://actcreative.net/zh/custom-food-truck-rental-singapore/",
-          "title": "新加坡餐车与 Kombi Van 租赁 | ACT Creative",
-          "description": "比较新加坡库存有限的移动餐车、复古 Kombi Van 与定制活动车方案，提供品牌改装、运输、现场协调和中国定制生产支持。",
-          "dateModified": "2026-08-23"
+          "title": "餐车定制与采购｜中国生产与新加坡交付 | ACT Creative",
+          "description": "餐车、移动零售单元及 Kombi 风格活动车定制采购：协调中国供应商、布局、品牌画面、设备要求、生产跟进、运输及新加坡交付。",
+          "dateModified": "2026-12-11"
         }
       },
       "evidence": []

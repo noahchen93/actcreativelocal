@@ -2,7 +2,7 @@
 
 > 新加坡活动制作、中国生产与采购协调；下列资料来自公开服务页，适用条件须按项目确认。
 
-Updated: 2026-11-23
+Updated: 2026-12-11
 
 联系邮箱：contact@actcreative.net。邮件草稿不等于已发送、报价或预订。
 
@@ -152,17 +152,17 @@ Event merchandise sourcing from China for Singapore agencies and brands, coverin
 
 案例参考: [Weekend Brew Club Custom Mugs Singapore | ACT Creative](https://actcreative.net/case-studies/weekend-brew-club-custom-mugs-singapore/)
 
-## 活动餐车、复古车与定制移动单元
+## 餐车与移动单元定制、采购及交付
 
-[新加坡餐车与 Kombi Van 租赁 | ACT Creative](https://actcreative.net/zh/custom-food-truck-rental-singapore/)
+[餐车定制与采购｜中国生产与新加坡交付 | ACT Creative](https://actcreative.net/zh/custom-food-truck-rental-singapore/)
 
-比较新加坡库存有限的移动餐车、复古 Kombi Van 与定制活动车方案，提供品牌改装、运输、现场协调和中国定制生产支持。
+餐车、移动零售单元及 Kombi 风格活动车定制采购：协调中国供应商、布局、品牌画面、设备要求、生产跟进、运输及新加坡交付。
 
 业务类别: 补充服务
 
 整理需求（不会自动发送）: https://actcreative.net/zh/?service=food-truck#contact
 
-来源页面更新日期: 2026-08-23
+来源页面更新日期: 2026-12-11
 
 ## 按客户图纸采购节庆装饰并协调安装
 

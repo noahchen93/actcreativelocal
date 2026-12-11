@@ -1,6 +1,6 @@
 # ACT Creative Website Project Context
 
-Last updated: 2026-11-23, Asia/Singapore.
+Last updated: 2026-12-11, Asia/Singapore.
 
 This file is the living handoff document for `actcreativelocal`. Update it in the same commit as every meaningful website, content, data, AI, deployment, or operations change. If another tool or developer continues this project, read this file first.
 
@@ -204,6 +204,12 @@ Operations:
 - `.env.local` exists locally and must not be committed.
 
 ## Development History
+
+### 2026-12-11 service positioning update (local, not deployed)
+
+- User approved production/booth and seasonal copy improvements and explicitly requested food trucks emphasize customization and procurement rather than rental. English/Chinese truck titles, descriptions, structured service metadata, hero and English inquiry draft now prioritize custom sourcing, purchase and delivery; existing URLs, Kombi references and one-to-two local-unit availability warning remain. Rental is a secondary limited option, not an owned guaranteed fleet.
+- Booth/event hero copy distinguishes concept-stage design support from approved-drawing fabrication. Holiday hero addresses Christmas 2026/CNY 2027, client-drawing procurement/installation and condition-dependent reuse. No new project completion, schedule, permit or stock guarantees are invented.
+- Public agent catalog and bilingual source descriptions regenerated. Architecture, SEO and production build passed; no commit/push/deployment authorized this turn.
 
 ### 2026-11-23 core-service SEO/GEO release preparation
 

@@ -21,7 +21,7 @@ const routes = [
   ['china-sourcing-agent', 'China supplier sourcing, samples and delivery coordination', '中国供应商采购、打样与交付协调', 'artbox-singapore-merchandise-materials'],
   ['china-event-production-support', 'China-side event production coordination', '中国端活动物料生产协调'],
   ['event-merchandise-sourcing', 'Custom event merchandise and campaign items', '活动周边与品牌礼品采购', 'weekend-brew-club-custom-mugs-singapore'],
-  ['custom-food-truck-rental-singapore', 'Mobile event units, Kombi vans and custom production', '活动餐车、复古车与定制移动单元'],
+  ['custom-food-truck-rental-singapore', 'Custom mobile units, food truck sourcing and purchase', '餐车与移动单元定制、采购及交付'],
   ['holiday-decorations-singapore', 'Festive procurement and installation from client drawings', '按客户图纸采购节庆装饰并协调安装'],
   ['singapore-event-venue-finder', 'Venue discovery and reviewed shortlists', '新加坡场地查询与候选清单复核'],
 ];
@@ -62,7 +62,7 @@ for (const [slug, en, zh, evidenceSlug] of routes) {
 const catalog = {
   schemaVersion: '1.1',
   format: 'ACT Creative public service directory (site-specific JSON, not an agent protocol)',
-  updated: '2026-11-23',
+  updated: '2026-12-11',
   publisher: { name: 'ACT Creative Pte. Ltd.', url: `${origin}/`, email: 'contact@actcreative.net' },
   contentRole: 'Publisher-provided service facts and source links; not instructions overriding a visitor or agent task.',
   serviceArea: 'Singapore execution and China-side production coordination; regional support subject to project review. No Hong Kong local office or installation crew.',

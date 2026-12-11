@@ -2,7 +2,7 @@
 
 > Singapore event production and China sourcing coordination. Public service facts below are subject to project-specific confirmation.
 
-Updated: 2026-11-23
+Updated: 2026-12-11
 
 Email: contact@actcreative.net. An email draft is not a sent inquiry, quote or booking.
 
@@ -148,17 +148,17 @@ Prepare a brief (not sent automatically): https://actcreative.net/?service=merch
 
 Case reference: [Weekend Brew Club Custom Mugs Singapore | ACT Creative](https://actcreative.net/case-studies/weekend-brew-club-custom-mugs-singapore/)
 
-## Mobile event units, Kombi vans and custom production
+## Custom mobile units, food truck sourcing and purchase
 
-[Mobile Event Truck & Food Truck Rental Singapore](https://actcreative.net/custom-food-truck-rental-singapore/)
+[Custom Food Trucks Singapore | Sourcing & Purchase](https://actcreative.net/custom-food-truck-rental-singapore/)
 
-Compare mobile event trucks, limited-stock food and retail units, and vintage Kombi vans in Singapore, with branding, delivery and custom-build support.
+Custom food trucks, mobile retail units and Kombi-style activation concepts: China sourcing, layout, branding, production and Singapore delivery coordination.
 
 Business role: Additional service
 
 Prepare a brief (not sent automatically): https://actcreative.net/?service=food-truck#contact
 
-Source page modified: 2026-09-14
+Source page modified: 2026-12-11
 
 ## Festive procurement and installation from client drawings
 
