@@ -1,5 +1,20 @@
 # Inquiry measurement: implementation is not reporting availability
 
+## 2026-12-14 decision
+
+The user explicitly deferred GA4. The signed-in Google account showed the
+Analytics welcome/setup screen and no GA4/GTM marker was found in the current
+site entry points. This does not prove no property exists under another account.
+Do not create a property, inject Google tags, upgrade Vercel, or send new telemetry
+without renewed authorization. Existing Vercel contact-intent reporting remains
+plan-limited; no received-lead conversion rate can be reported.
+
+The three English core-service hero email links now prepare distinct checklists
+for props, event fabrication and booths. These remain local until an authorized
+release. Unknown fields can stay TBC and nothing is sent automatically. Existing
+attribution appends source context without replacing the checklist. Actual receipt
+must still be checked in the inbox and deduplicated with WhatsApp messages.
+
 As checked on 2026-10-21, the Vercel dashboard requires Pro for custom events.
 Do not interpret “No custom events” as zero interactions. No plan upgrade,
 new analytics account, or alternative external collector was configured.

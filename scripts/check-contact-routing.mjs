@@ -95,5 +95,24 @@ assert.match(new URL(attrs.href).searchParams.get('text'), /Selected venue[\s\S]
 handlers.click();
 assert.equal(events.find(event => event.name === 'Inquiry intent').data.channel, 'whatsapp');
 assert.equal(events.filter(event => event.name === 'Inquiry intent').length, 1);
+// Service-specific inquiry drafts must retain actionable fields and a valid
+// mailto destination; opening these links is not a received inquiry.
+for (const [slug, label, fields] of [
+  ['custom-props-singapore', 'custom_props_hero_email', ['Quantity and dimensions:', 'Required date and location:']],
+  ['event-fabrication-singapore', 'event_fabrication_hero_email', ['Build elements and dimensions:', 'Design stage or approved drawings:']],
+  ['booth-design-build-singapore', 'booth_hero_email', ['Booth dimensions and open sides:', 'Design needed or approved drawings:']],
+]) {
+  const $ = load(fs.readFileSync(path.join(directory, slug, 'index.html'), 'utf8'));
+  assert.equal($('body').attr('data-contact-routing'), 'explicit');
+  const cta = $(`a[data-act-label="${label}"]`);
+  assert.equal(cta.length, 1);
+  const draft = new URL(cta.attr('href'));
+  assert.equal(draft.protocol, 'mailto:');
+  assert.equal(draft.pathname, 'contact@actcreative.net');
+  for (const field of fields) assert.ok(draft.searchParams.get('body').includes(field), `${slug}: missing ${field}`);
+  const enhanced = new URL(window.ACTInquiryAttribution.appendMailtoBody(draft.toString()));
+  for (const field of fields) assert.ok(enhanced.searchParams.get('body').includes(field));
+  assert.match(enhanced.searchParams.get('body'), /Website source/);
+}
 assert.equal(errors.length, 0, errors.join('\n'));
 console.log(`Contact routing checks passed: ${files.length} HTML files, ${contacts} contact links; protocol, wording, event-label and generator regression checks.`);

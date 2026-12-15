@@ -1,6 +1,6 @@
 # ACT Creative Website Project Context
 
-Last updated: 2026-12-11, Asia/Singapore.
+Last updated: 2026-12-14, Asia/Singapore.
 
 This file is the living handoff document for `actcreativelocal`. Update it in the same commit as every meaningful website, content, data, AI, deployment, or operations change. If another tool or developer continues this project, read this file first.
 
@@ -204,6 +204,12 @@ Operations:
 - `.env.local` exists locally and must not be committed.
 
 ## Development History
+
+### 2026-12-14 core inquiry refinement (local, not deployed)
+
+- User explicitly chose not to connect GA4. Existing account showed setup/welcome; no new analytics account, tag or telemetry was enabled.
+- GSC browser inspection for Nov15–Dec12 (page-contains filters, Web/Text) found props 5 clicks/506 impressions, with broad fabrication queries often ranking 46–71; event page 2/1480 with main fabrication queries around 22–23; booth page 0/2732, main design term 38.9 and contractor term 26.3. Low CTR is not evidence that title wording alone is defective; the December11 metadata is left unchanged. Filters may include localized pages and query tables omit some queries.
+- Props lede now emphasizes individual display pieces and supplier coordination. Existing event proof note maps documented cases to build types. Three English hero mailto drafts now include concise service-specific scoping fields to reduce follow-up, preserving TBC and no-auto-send wording. Contact checks assert distinct fields and preservation when source context is appended. No claims of ranking or conversion uplift.
 
 ### 2026-12-11 contact-channel conflict fix (local, not deployed)
 
