@@ -42,6 +42,20 @@ export function CaseStudies() {
 
   const singaporeProjects = [
     {
+      title: "PUNGGOL PLAZA",
+      subtitle: t("商场圣诞布置", "Christmas at Punggol Plaza"),
+      image: "/case-studies/punggol-plaza-christmas-decorations-singapore/assets/atrium.webp",
+      href: "/case-studies/punggol-plaza-christmas-decorations-singapore/",
+      clientLabel: t("地点", "Location"),
+      client: t("新加坡 · 榜鹅", "Punggol, Singapore"),
+      achievement: "2026",
+      achievementDesc: t("圣诞季", "Christmas season"),
+      highlights: [
+        t("入口姜饼屋、户外圣诞树与中庭灯饰", "Entrance display, outdoor tree and atrium lighting"),
+        t("设计深化、现场规划与制作安装协调", "Design development, site planning and installation coordination"),
+      ],
+    },
+    {
       title: t("KICK OFF CHALLENGE", "KICK OFF CHALLENGE"),
       subtitle: t("The Star Vista B1 Atrium football activation", "The Star Vista B1 Atrium Activation"),
       image: kickOffChallengeImage,

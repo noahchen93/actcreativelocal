@@ -1,0 +1,107 @@
+html[data-home-theme] {
+  background: var(--bg);
+  --color-paper: var(--bg);
+}
+html[data-home-theme] body { background-color: var(--bg); color: var(--text); }
+html[data-home-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f2ec;
+  --bg-elev: #fffefa;
+  --bg-card: #fffefa;
+  --panel: #fffefa;
+  --panel-soft: #e9ece4;
+  --panel-strong: #fff;
+  --panel-2: #e8ece4;
+  --line: #c3cbbf;
+  --line-strong: #879788;
+  --line-accent: #94a879;
+  --text: #17221d;
+  --muted: #48564e;
+  --text-dim: var(--muted);
+  --text-mute: var(--muted);
+  --text-muted: var(--muted);
+  --soft: var(--muted);
+  --accent: #395e13;
+  --accent-strong: #25420b;
+  --accent-soft: #e1ebd4;
+  --accent-dark: #375014;
+  --lime: var(--accent);
+  --gold: #805318;
+  --warm: var(--gold);
+  --day-panel: #fffefa;
+  --day-ink: var(--text);
+  --day-muted: var(--muted);
+  --day-link: var(--accent);
+  --day-line: var(--line);
+  --color-ink: var(--text);
+  --color-ink-soft: var(--muted);
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel);
+  --color-paper-deep: var(--panel-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: #cbef72;
+  --color-accent-deep: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-charcoal: var(--panel);
+  --p-bg: var(--bg);
+}
+html[data-home-theme="dark"] {
+  color-scheme: dark;
+  --bg: #171d1a;
+  --text: #f4f2ec;
+  --text-mute: #adb8ae;
+  --text-muted: #adb8ae;
+  --p-bg: var(--bg);
+  --p-ink: var(--text);
+  --p-surface: #242e28;
+  --p-muted: #c2cec4;
+}
+html[data-home-theme] body { background-image: none; }
+html[data-home-theme] body::before, html[data-home-theme] body::after { background: none; }
+html[data-home-theme="light"] :focus-visible { outline-color: #395e13; }
+html[data-home-theme] ::selection { color: #17221d; background: #cbef72; }
+
+/* Showroom: keep product photography and video frames intact. */
+html[data-home-theme="dark"] body:has(.enquiry) { --line: #536157; }
+html[data-home-theme="dark"] :is(.possibility-studio,.use-studio) { background: var(--p-surface); }
+html[data-home-theme="dark"] :is(.use-content p,.use-content ul,.use-choices button,.studio-disclaimer) { color: var(--p-muted); }
+html[data-home-theme="dark"] .use-choices button[aria-pressed=true] { color: #cbef72; }
+html[data-home-theme="dark"] .filters button[aria-pressed=true] { color: var(--p-bg); }
+html[data-home-theme="dark"] .button:hover { color: white; }
+html[data-home-theme="dark"] :is(.enquiry,.skip) {
+  color-scheme: light;
+  --p-ink: #18231f;
+  --p-muted: #424d46;
+  --p-bg: #f4f2ec;
+  color: var(--p-ink);
+}
+html[data-home-theme="dark"] .enquiry { background: #d6e6bb; }
+html[data-home-theme="light"] .bg-paper :is(.text-white,.text-zinc-100,.text-zinc-200,.text-zinc-300,.filter-pill) { color: var(--text); }
+html[data-home-theme="light"] .bg-paper :is(.bg-black,.filter-pill:not(.filter-pill-active)) { background: var(--panel); }
+html[data-home-theme="light"] .bg-paper :is(.text-accent,.eyebrow) { color: var(--accent); }
+html[data-home-theme="light"] .bg-paper :is(.body-muted,.nav-link) { color: var(--muted); }
+html[data-home-theme="light"] .bg-paper :is([class*="bg-black/"],.section-shell) {
+  background: var(--panel);
+  box-shadow: 0 8px 28px rgba(23,34,29,.08);
+}
+html[data-home-theme="light"] :is(.hero-visual-card,.venue-carousel,.bg-paper .image-frame)::after {
+  --day-panel: initial;
+}
+html[data-home-theme="light"] .venue-slide figcaption { color: white; }
+
+/* Keep the capsule and its foreground together, independent of page theme. */
+html[data-home-theme] header.top {
+  background: #202723;
+  --text: #fff;
+  --text-dim: #eef2ec;
+  --accent: #cbef72;
+  --day-panel: initial;
+  --day-line: initial;
+  color: var(--text);
+}
+html[data-home-theme] header.top a:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+html[data-home-theme="light"] .lede { color: var(--muted); }

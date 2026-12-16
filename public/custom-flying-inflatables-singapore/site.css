@@ -84,9 +84,9 @@ h3 {
   gap: 24px;
   margin-top: 14px;
   padding: 13px 18px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--day-line, rgba(255, 255, 255, 0.12));
   border-radius: 12px;
-  background: rgba(5, 5, 5, 0.88);
+  background: var(--day-panel, rgba(5, 5, 5, 0.88));
   backdrop-filter: blur(18px);
 }
 
@@ -115,7 +115,7 @@ h3 {
 }
 
 .nav a {
-  color: #d5d8d0;
+  color: var(--day-ink, #d5d8d0);
   font-size: 0.9rem;
   font-weight: 650;
 }
@@ -128,7 +128,7 @@ h3 {
 .nav .nav-cta {
   padding: 10px 15px;
   border-radius: 8px;
-  background: var(--accent);
+  background: #cbef72;
   color: #050505;
 }
 
@@ -165,7 +165,7 @@ h3 {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--accent);
+  background: #cbef72;
   box-shadow: 0 0 16px rgba(204, 255, 0, 0.8);
 }
 
@@ -177,7 +177,7 @@ h1 {
 
 .hero-lede {
   max-width: 650px;
-  color: #d1d5cc;
+  color: var(--day-ink, #d1d5cc);
   font-size: clamp(1.05rem, 1.45vw, 1.3rem);
 }
 
@@ -201,7 +201,7 @@ h1 {
 
 .button-primary {
   border-color: var(--accent);
-  background: var(--accent);
+  background: #cbef72;
   color: #050505;
 }
 
@@ -216,7 +216,7 @@ h1 {
   min-height: inherit;
   border: 1px solid var(--line);
   object-fit: cover;
-  background: #080808;
+  background: var(--day-panel, #080808);
   box-shadow: 0 35px 100px rgba(0, 0, 0, 0.52);
 }
 
@@ -228,8 +228,8 @@ h1 {
   padding: 13px 15px;
   border: 1px solid var(--line-strong);
   border-radius: 10px;
-  background: rgba(2, 2, 2, 0.84);
-  color: #e5e8df;
+  background: var(--day-panel, rgba(2, 2, 2, 0.84));
+  color: var(--day-ink, #e5e8df);
   font-size: 0.84rem;
   line-height: 1.5;
   backdrop-filter: blur(12px);
@@ -298,9 +298,9 @@ h1 {
 .media-card {
   grid-column: span 4;
   overflow: hidden;
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid var(--day-line, rgba(255, 255, 255, 0.11));
   border-radius: var(--radius);
-  background: rgba(11, 13, 9, 0.96);
+  background: var(--day-panel, rgba(11, 13, 9, 0.96));
 }
 
 .media-card.wide {
@@ -314,7 +314,7 @@ h1 {
 .masked-video {
   position: relative;
   overflow: hidden;
-  background: #070707;
+  background: var(--day-panel, #070707);
 }
 
 .video-brand-mask {
@@ -328,10 +328,10 @@ h1 {
   justify-content: space-between;
   gap: 14px;
   padding: 8px 14px;
-  border-bottom: 1px solid rgba(204, 255, 0, 0.34);
+  border-bottom: 1px solid var(--day-line, rgba(204, 255, 0, 0.34));
   background:
-    linear-gradient(90deg, rgba(3, 3, 3, 0.98), rgba(9, 12, 5, 0.94)),
-    #050505;
+    linear-gradient(90deg, var(--day-panel, rgba(3, 3, 3, 0.98)), var(--day-panel, rgba(9, 12, 5, 0.94))),
+    var(--day-panel, #050505);
   color: var(--accent);
   pointer-events: none;
 }
@@ -344,7 +344,7 @@ h1 {
 }
 
 .video-brand-mask small {
-  color: #d7dbd1;
+  color: var(--day-ink, #d7dbd1);
   font-size: 0.64rem;
   font-weight: 700;
   letter-spacing: 0.08em;
@@ -358,7 +358,7 @@ h1 {
   aspect-ratio: 16 / 10;
   border-radius: 0;
   object-fit: cover;
-  background: #070707;
+  background: var(--day-panel, #070707);
 }
 
 .media-copy {
@@ -387,7 +387,7 @@ h1 {
 
 .band {
   border-block: 1px solid var(--line);
-  background: rgba(8, 10, 6, 0.92);
+  background: var(--day-panel, rgba(8, 10, 6, 0.92));
 }
 
 .steps {
@@ -467,7 +467,7 @@ h1 {
   grid-template-columns: 124px 1fr;
   gap: 16px;
   padding: 14px;
-  border: 1px solid rgba(255, 255, 255, 0.11);
+  border: 1px solid var(--day-line, rgba(255, 255, 255, 0.11));
   border-radius: var(--radius);
   background: var(--panel);
   align-items: center;
@@ -497,7 +497,7 @@ h1 {
 
 .planning-card {
   padding: 25px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--day-line, rgba(255, 255, 255, 0.12));
   border-radius: var(--radius);
   background: var(--panel);
 }
@@ -522,7 +522,7 @@ h1 {
   padding: 22px;
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: linear-gradient(135deg, rgba(204, 255, 0, 0.1), rgba(8, 8, 8, 0.96) 42%);
+  background: linear-gradient(135deg, rgba(204, 255, 0, 0.1), var(--day-panel, rgba(8, 8, 8, 0.96)) 42%);
   align-items: center;
 }
 
@@ -554,14 +554,14 @@ h1 {
 
 details {
   padding: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
+  border: 1px solid var(--day-line, rgba(255, 255, 255, 0.12));
   border-radius: 10px;
   background: var(--panel);
 }
 
 summary {
   cursor: pointer;
-  color: #fff;
+  color: var(--day-ink, #fff);
   font-weight: 750;
 }
 
@@ -577,7 +577,7 @@ details p {
   padding: clamp(28px, 5vw, 60px);
   border: 1px solid var(--line-strong);
   border-radius: var(--radius);
-  background: var(--accent);
+  background: #cbef72;
   color: #050505;
   align-items: center;
 }
@@ -595,9 +595,9 @@ details p {
 }
 
 .cta .button {
-  border-color: #050505;
-  background: #050505;
-  color: #fff;
+  border-color: var(--day-line, #050505);
+  background: var(--day-panel, #050505);
+  color: var(--day-ink, #fff);
 }
 
 .footer {

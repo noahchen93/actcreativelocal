@@ -189,7 +189,7 @@ function renderGuide(guide) {
   return `<!DOCTYPE html>
 <html lang="en-SG">
   <head>
-    <meta charset="UTF-8" />
+    <meta charset="UTF-8" /><script src="/page-theme.js"></script><link rel="stylesheet" href="/page-theme.css">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>${escapeHtml(guide.title)} | ACT Creative</title>
     <meta name="description" content="${escapeHtml(guide.description)}" />
