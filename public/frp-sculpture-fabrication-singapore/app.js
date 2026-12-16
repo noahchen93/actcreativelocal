@@ -143,6 +143,9 @@
   }
 
   function getProjectProfile(project) {
+    if (project.id === "drone-display-replica") {
+      return { scale: "Partial replica", type: "Wall-mounted exhibition model" };
+    }
     switch (project.category) {
       case "large-scale":
         return {
@@ -358,6 +361,7 @@
       <button
         type="button"
         className="project-card button-elevated overflow-hidden rounded-[1.8rem] border border-line bg-black/74 text-left shadow-[0_20px_55px_rgba(0,0,0,0.4)]"
+        id=${"project-" + project.id}
         onClick=${() => {
           trackPortfolioAction("Sculpture project opened", project.id, {
             category: project.category,
@@ -416,47 +420,48 @@
     `;
   }
 
-  function CaseGroupSection(props) {
-    const { group, items, totalItems, isOpen, onToggle, onSelect, onPreview } = props;
-    const lead = items.slice(0, 3);
+  function Showcase({ project, onSelect }) {
+    const [active, setActive] = React.useState(0);
     return html`
-      <section className=${`overflow-hidden rounded-[1.9rem] border shadow-[0_22px_60px_rgba(17,19,24,0.06)] ${group.tone}`}>
-        <button
-          type="button"
-          className="w-full text-left"
-          onClick=${() => onToggle(group.id)}
-          aria-expanded=${isOpen}
-        >
-          <div className="grid gap-6 px-5 py-5 md:px-6 md:py-6 xl:grid-cols-[1.15fr_0.85fr] xl:items-center">
-            <div className="space-y-4">
-              <div className="flex flex-wrap items-center gap-3">
-                <span className="text-sm font-medium text-accent">${items.length} featured · ${totalItems} references</span>
-                <span className=${`section-toggle-pill ${isOpen ? "section-toggle-pill-open" : ""}`}>
-                  <span className="section-toggle-icon">${isOpen ? "-" : "+"}</span>
-                  <span>${isOpen ? "Collapse section" : "Expand section"}</span>
-                </span>
-              </div>
-              <div className="space-y-3">
-                <h3 className="text-[1.8rem] font-semibold leading-tight text-white md:text-[2.25rem]">
-                  ${group.title}
-                </h3>
-                <p className="max-w-2xl text-sm leading-7 text-zinc-200">${group.description}</p>
-              </div>
-            </div>
-            <div className="grid grid-cols-3 gap-3">
-              ${lead.map(
-                (project) => html`
-                  <div className="image-frame case-frame aspect-[4/5] rounded-[1.2rem] border border-line p-2 shadow-[0_14px_35px_rgba(0,0,0,0.3)]">
-                    <img alt=${project.title} src=${project.images[0]} loading="lazy" />
-                  </div>
-                `
-              )}
-            </div>
-          </div>
+      <section className="replica-feature" id=${"project-" + project.id}>
+        <div className="replica-intro">
+          <p>Heritage Corner · Singapore</p>
+          <h2>From photos to a wall-mounted drone replica</h2>
+        </div>
+        <button type="button" className="replica-main" aria-label="Open full drone project gallery"
+          onClick=${() => onSelect(project.id)}>
+          <img src=${project.images[active]} alt=${project.imageLabels[active]} />
+        </button>
+        <div className="replica-story">
+          <p>The client had photos of the drone, but no drawings or 3D files. We built the model from scratch, fabricated a replica of the front section and mounted it on the exhibition wall.</p>
+          <p>The client told us they were pleased with the finished replica.</p>
+        </div>
+        <div className="replica-views">
+          ${project.images.map((src, i) => html`
+            <button key=${src} type="button" aria-pressed=${active === i}
+              aria-label=${project.imageLabels[i]} onClick=${() => setActive(i)}>
+              <img src=${src} alt="" loading="lazy" />
+            </button>
+          `)}
+          <p aria-live="polite">${project.imageLabels[active]}</p>
+        </div>
+      </section>
+    `;
+  }
+
+  function CaseGroupSection(props) {
+    const { group, items, isOpen, onToggle, onSelect, onPreview } = props;
+    return html`
+      <section className="reference-group">
+        <button type="button" className="reference-toggle"
+          onClick=${() => onToggle(group.id)} aria-expanded=${isOpen}>
+          <span>${group.title}</span>
+          <span aria-hidden="true">${isOpen ? "−" : "+"}</span>
         </button>
         ${isOpen
           ? html`
               <div className="border-t border-line bg-black/38 px-5 py-5 md:px-6 md:py-6">
+                <p className="mb-5 text-sm text-zinc-200">${group.description}</p>
                 <div className="grid gap-6 lg:grid-cols-2 2xl:grid-cols-3">
                   ${items.map(
                     (project) => html`
@@ -530,9 +535,10 @@
                       rel="noreferrer"
                       title="Open full-resolution image"
                     >
+                      ${project.imageLabels?.[index] && html`<span className="block p-3 text-sm text-ink">${project.imageLabels[index]}</span>`}
                       <img
                         className="w-full"
-                        alt=${`${project.title} image ${index + 1}`}
+                        alt=${project.imageLabels?.[index] || `${project.title} image ${index + 1}`}
                         src=${image}
                         loading="eager"
                         decoding=${index === 0 ? "sync" : "async"}
@@ -780,6 +786,20 @@
   }
 
   function App() {
+    React.useEffect(() => {
+      const anchor = location.hash.slice(1);
+      if (!anchor.startsWith("project-")) return;
+      const reveal = () => requestAnimationFrame(() => {
+        if (location.hash.slice(1) === anchor) {
+          document.getElementById(anchor)?.scrollIntoView({
+            block: window.innerWidth <= 760 ? "start" : "center", behavior: "instant"
+          });
+        }
+      });
+      if (document.readyState === "complete") reveal();
+      else window.addEventListener("load", reveal, { once: true });
+      return () => window.removeEventListener("load", reveal);
+    }, []);
     const [selectedId, setSelectedId] = React.useState(null);
     const [openGroups, setOpenGroups] = React.useState(() =>
       CASE_GROUPS.reduce((accumulator, group) => {
@@ -810,8 +830,9 @@
       };
     }, [selectedProject]);
 
+    const showcase = projects.find(project => project.id === "drone-display-replica");
     const groupedProjects = CASE_GROUPS.map((group) => {
-      const allItems = projects.filter((project) => group.categories.includes(project.category));
+      const allItems = projects.filter((project) => project !== showcase && group.categories.includes(project.category));
       return {
         ...group,
         allItems,
@@ -820,7 +841,7 @@
     });
     const curatedReferenceCount = groupedProjects.reduce(
       (total, group) => total + group.items.length,
-      0
+      showcase ? 1 : 0
     );
 
     const toggleGroup = (groupId) => {
@@ -853,7 +874,7 @@
         <div className="mx-auto flex max-w-7xl flex-col gap-6">
           <${Topbar} />
           <${Hero} curatedReferenceCount=${curatedReferenceCount} />
-          <${BrandsSection} />
+          ${showcase && html`<${Showcase} project=${showcase} onSelect=${setSelectedId} />`}
           <section id="cases" className="section-anchor-offset section-shell section-pad soft-gradient">
             <div>
               <${SectionHeader}
@@ -891,7 +912,6 @@
                       key=${group.id}
                       group=${group}
                       items=${group.items}
-                      totalItems=${group.allItems.length}
                       isOpen=${openGroups[group.id]}
                       onToggle=${toggleGroup}
                       onSelect=${setSelectedId}
@@ -903,6 +923,7 @@
             </div>
           </section>
 
+          <${BrandsSection} />
           <${WorkflowSection} />
           <${PricingSection} />
           <${ContactSection} />

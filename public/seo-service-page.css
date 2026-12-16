@@ -4703,6 +4703,12 @@ footer a:hover { color: var(--accent); }
   object-fit: cover;
 }
 
+#project-drone-display-replica .digital-media-card img {
+  height: auto;
+  object-fit: contain;
+  aspect-ratio: 1;
+}
+
 .digital-media-card.is-portrait video {
   object-fit: contain;
 }

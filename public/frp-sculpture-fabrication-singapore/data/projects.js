@@ -602,6 +602,23 @@ const multiMaterialProjects = [
 ];
 
 window.ACT_CREATIVE_PROJECTS = [
+  {
+    id: "drone-display-replica",
+    title: "From photographs to a wall-mounted drone replica",
+    client: "Heritage Corner",
+    location: "Singapore",
+    category: "public-art",
+    tags: ["3D modelling from photos", "Display replica", "Wall installation"],
+    summary: "The client had only photographs, with no drawings or 3D files. ACT Creative built a new 3D model from those photos and fabricated a replica of the drone’s front section. We mounted the piece on the wall at Heritage Corner in Singapore. The client told us they were pleased with the finished replica.",
+    images: [
+      "assets/images/expanded/drone-angle-2.jpg",
+      "assets/images/expanded/drone-workshop.jpg",
+      "assets/images/expanded/drone-angle-1.jpg",
+      "assets/images/expanded/drone-design.png",
+    ],
+    imageLabels: ["Finished display model in the workshop", "Front view before installation", "Opposite side of the finished model", "3D design based on the client’s photographs"],
+    featured: true,
+  },
   ...largeScaleProjects,
   ...decorativeSlides,
   ...specialProjects,

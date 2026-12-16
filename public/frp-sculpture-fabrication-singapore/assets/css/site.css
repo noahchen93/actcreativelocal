@@ -315,6 +315,75 @@ a {
     0 0 0 1px rgba(204, 255, 0, 0.12) inset;
 }
 
+.replica-feature {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  grid-template-rows: 1fr auto 1fr;
+  gap: 24px 6%;
+  padding: clamp(24px, 5vw, 72px) 4%;
+  align-items: center;
+  scroll-margin-top: 100px;
+}
+.replica-intro { align-self: end; }
+.replica-intro p, .replica-views p { font-size: 14px; color: var(--day-muted, #c1cbc5); }
+.replica-intro h2 {
+  margin-top: 14px;
+  font-size: clamp(32px, 4vw, 56px);
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  text-wrap: balance;
+}
+.replica-main {
+  grid-area: 1 / 1 / 4 / 2;
+  cursor: zoom-in;
+  justify-self: center;
+  max-width: 100%;
+}
+.replica-main img {
+  height: clamp(480px, 68svh, 680px);
+  width: min(38vw, 510px);
+  object-fit: contain;
+}
+.replica-story { font-size: 17px; line-height: 1.6; max-width: 49ch; }
+.replica-story p + p { margin-top: 12px; }
+.replica-views {
+  align-self: start;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 66px));
+  gap: 12px;
+}
+.replica-views p { grid-column: 1 / -1; }
+.replica-views button { cursor: pointer; }
+.replica-views button[aria-pressed="true"] { outline: 2px solid currentColor; outline-offset: 3px; }
+.replica-views img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.reference-group { border-top: 1px solid var(--color-line); }
+.reference-toggle {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  text-align: left;
+  padding: 20px 0;
+  font-size: clamp(18px, 2vw, 26px);
+  line-height: 1.25;
+  font-weight: 600;
+  cursor: pointer;
+}
+.reference-toggle:hover { color: var(--day-link, #cbef72); }
+@media (max-width: 760px) {
+  .replica-feature { grid-template-columns: 1fr; grid-template-rows: auto; gap: 18px; }
+  .replica-main { grid-area: auto; }
+  .replica-main img { width: 100%; height: min(48svh, 440px); }
+  .replica-views { grid-row: 3; justify-content: center; text-align: center; }
+}
+
+.modal-image-stage:has(> span) img {
+  max-height: 54svh;
+  object-fit: contain;
+}
+
 .modal-image-stage img {
   width: 100%;
   height: auto;
