@@ -76,10 +76,23 @@ const renderProject = (project) => {
             </article>`;
 };
 
+const showcase = indexableProjects.find(project => project.id === "drone-display-replica");
+const showcaseSection = showcase ? `
+        <section id="project-${showcase.id}">
+          <h2>${escapeHtml(showcase.title)}</h2>
+          <p>${escapeHtml(showcase.summary)}</p>
+          <div class="seo-project-grid">${showcase.images.map((image, i) => `
+            <figure>
+              <img src="/frp-sculpture-fabrication-singapore/${escapeHtml(image)}" alt="${escapeHtml(showcase.imageLabels[i])}" loading="lazy" />
+              <figcaption>${escapeHtml(showcase.imageLabels[i])}</figcaption>
+            </figure>`).join("")}
+          </div>
+        </section>` : "";
+
 const categorySections = categoryMetadata
   .map(([category, title]) => {
     const categoryProjects = indexableProjects.filter(
-      (project) => project.category === category,
+      (project) => project !== showcase && project.category === category,
     );
     if (categoryProjects.length === 0) return "";
 
@@ -121,10 +134,11 @@ const generatedBlock = `${startMarker}
             <li>Supplier comparison, sample review, production reporting, export packing and international logistics</li>
           </ul>
         </section>
+        <div id="cases">${showcaseSection}</div>
         <nav class="seo-portfolio-nav" aria-label="Sculpture portfolio categories">${categoryLinks}</nav>
         <section aria-labelledby="portfolio-index-title">
           <h2 id="portfolio-index-title">Searchable sculpture portfolio index</h2>
-          <p>${indexableProjects.length} named and representative projects are indexed below from ${projects.length} total visual references. Project media demonstrates the production capabilities ACT Creative can integrate; final materials, engineering, supplier route and delivery scope are confirmed against each brief.</p>
+          <p>${indexableProjects.length} named and representative projects are featured on this page from ${projects.length} total visual references. Project media demonstrates the production capabilities ACT Creative can integrate; final materials, engineering, supplier route and delivery scope are confirmed against each brief.</p>
         </section>${categorySections}
         <section class="seo-scope-summary" aria-labelledby="related-sculpture-services-title">
           <h2 id="related-sculpture-services-title">Related fabrication routes</h2>

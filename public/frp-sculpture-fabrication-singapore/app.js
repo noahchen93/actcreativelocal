@@ -788,11 +788,11 @@
   function App() {
     React.useEffect(() => {
       const anchor = location.hash.slice(1);
-      if (!anchor.startsWith("project-")) return;
+      if (anchor !== "cases" && !anchor.startsWith("project-")) return;
       const reveal = () => requestAnimationFrame(() => {
         if (location.hash.slice(1) === anchor) {
           document.getElementById(anchor)?.scrollIntoView({
-            block: window.innerWidth <= 760 ? "start" : "center", behavior: "instant"
+            block: anchor === "cases" || window.innerWidth <= 760 ? "start" : "center", behavior: "instant"
           });
         }
       });
@@ -874,8 +874,10 @@
         <div className="mx-auto flex max-w-7xl flex-col gap-6">
           <${Topbar} />
           <${Hero} curatedReferenceCount=${curatedReferenceCount} />
-          ${showcase && html`<${Showcase} project=${showcase} onSelect=${setSelectedId} />`}
-          <section id="cases" className="section-anchor-offset section-shell section-pad soft-gradient">
+          <div id="cases" className="section-anchor-offset">
+            ${showcase && html`<${Showcase} project=${showcase} onSelect=${setSelectedId} />`}
+          </div>
+          <section className="section-shell section-pad soft-gradient">
             <div>
               <${SectionHeader}
                 eyebrow=${site.caseSection.eyebrow}

@@ -113,6 +113,12 @@ a {
   padding-top: 1.5rem;
 }
 
+.seo-project-grid figure img {
+  width: 100%;
+  height: min(52svh, 480px);
+  object-fit: contain;
+}
+
 .seo-project-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
