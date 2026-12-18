@@ -251,8 +251,42 @@
       ]
     },
     {
-      "id": "custom-flying-inflatables-singapore",
+      "id": "custom-inflatables-singapore",
       "businessRole": "core",
+      "inquiry": {
+        "projectType": "custom-props",
+        "briefUrls": {
+          "en": "https://actcreative.net/?service=custom-props#contact",
+          "zh-Hans": "https://actcreative.net/zh/?service=custom-props#contact"
+        }
+      },
+      "projectFit": {
+        "en": "Custom inflatable event props, characters, festive displays and structures",
+        "zh-Hans": "活动气模、角色道具、节庆装置及充气结构定制"
+      },
+      "pages": {
+        "en": {
+          "url": "https://actcreative.net/custom-inflatables-singapore/",
+          "title": "Custom Inflatables Singapore | Event Props & Festive Displays",
+          "description": "Explore custom inflatable props, festive displays, arches and flying inflatables for Singapore events. See workshop tests and on-site examples, then request a quote."
+        },
+        "zh-Hans": {
+          "url": "https://actcreative.net/zh/custom-inflatables-singapore/",
+          "title": "新加坡气模定制｜活动道具、节庆装置与飞行气模",
+          "description": "为新加坡活动定制充气道具、节庆气模、拱门和飞行装置。查看工厂试充与活动现场照片，了解从图稿确认到交付的流程。"
+        }
+      },
+      "evidence": [
+        {
+          "url": "https://actcreative.net/case-studies/punggol-plaza-christmas-decorations-singapore/",
+          "title": "Punggol Plaza Christmas Decorations, Singapore | ACT Creative",
+          "description": "See how ACT Creative coordinated Christmas displays at Punggol Plaza, from a glowing gingerbread house at the entrance to festive lighting around the atrium."
+        }
+      ]
+    },
+    {
+      "id": "custom-flying-inflatables-singapore",
+      "businessRole": "additional",
       "inquiry": {
         "projectType": "custom-props",
         "briefUrls": {

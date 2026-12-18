@@ -14,11 +14,11 @@ const build = process.argv.includes('--build');
 const contact = read('src/components/Contact.tsx').split('const projectTypes: BriefOption[] = [')[1].split('];')[0];
 const allowed = [...contact.matchAll(/id: "([a-z-]+)"/g)].map(match => match[1]);
 assert.equal(catalog.services.filter(service => service.businessRole === 'core').length, 7);
-const inflatable = catalog.services.find(service => service.id === 'custom-flying-inflatables-singapore');
+const inflatable = catalog.services.find(service => service.id === 'custom-inflatables-singapore');
 assert.ok(inflatable, 'Core inflatable service must be discoverable');
 assert.equal(inflatable.businessRole, 'core');
-assert.ok(inflatable.evidence.some(page => page.url.includes('sentosa-big-big-world')));
-for (const slug of ['custom-props-singapore', 'frp-sculpture-fabrication-singapore', 'custom-flying-inflatables-singapore', 'booth-design-build-singapore', 'event-fabrication-singapore', 'holiday-decorations-singapore', 'china-sourcing-agent']) {
+assert.ok(inflatable.evidence.some(page => page.url.includes('punggol-plaza')));
+for (const slug of ['custom-props-singapore', 'frp-sculpture-fabrication-singapore', 'custom-inflatables-singapore', 'booth-design-build-singapore', 'event-fabrication-singapore', 'holiday-decorations-singapore', 'china-sourcing-agent']) {
   assert.equal(catalog.services.find(service => service.id === slug)?.businessRole, 'core', `Missing core service: ${slug}`);
 }
 assert.equal(catalog.services.find(service => service.id === 'custom-food-truck-rental-singapore').businessRole, 'additional');
@@ -75,8 +75,8 @@ for (const api of ['document','navigator']) {
   assert.equal(instance.calls[0].url, '/ai/catalog.json');
   assert.equal(instance.calls[0].options.credentials, 'omit');
   const flight = JSON.parse((await instance.tool.execute({ serviceId: 'custom-flying-inflatables-singapore', language: 'zh-Hans' })).content[0].text).services[0];
-  assert.equal(flight.businessRole, 'core');
-  assert.equal(flight.url, inflatable.pages.en.url, 'Do not fabricate a Chinese translation');
+  assert.equal(flight.businessRole, 'additional');
+  assert.equal(flight.url, catalog.services.find(service => service.id === 'custom-flying-inflatables-singapore').pages.en.url, 'Do not fabricate a Chinese translation');
   assert.match(flight.briefUrl, /service=custom-props#contact$/);
   assert.ok(flight.evidence.length > 0);
   for (const input of [null, [], { serviceId: '../private' }, { language: 'unknown' }, { serviceId: 'missing-service' }]) assert.equal((await instance.tool.execute(input)).isError, true);

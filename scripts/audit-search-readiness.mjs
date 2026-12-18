@@ -114,6 +114,7 @@ for (const url of sitemapUrls) {
 }
 
 const localizedPairs = [
+  ["https://actcreative.net/custom-inflatables-singapore/", "https://actcreative.net/zh/custom-inflatables-singapore/"],
   ["https://actcreative.net/custom-props-singapore/", "https://actcreative.net/zh/custom-props-singapore/"],
   ["https://actcreative.net/frp-sculpture-fabrication-singapore/", "https://actcreative.net/zh/frp-sculpture-fabrication-singapore/"],
   ["https://actcreative.net/custom-food-truck-rental-singapore/", "https://actcreative.net/zh/custom-food-truck-rental-singapore/"],

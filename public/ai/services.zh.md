@@ -88,13 +88,25 @@ Singapore trade show support for overseas exhibitors at MBS, EXPO and Suntec, co
 
 案例参考: [Wings of Art Singapore | Butterfly Sculpture | ACT Creative](https://actcreative.net/case-studies/wings-of-art-barbie-runway-singapore/)
 
+## 活动气模、角色道具、节庆装置及充气结构定制
+
+[新加坡气模定制｜活动道具、节庆装置与飞行气模](https://actcreative.net/zh/custom-inflatables-singapore/)
+
+为新加坡活动定制充气道具、节庆气模、拱门和飞行装置。查看工厂试充与活动现场照片，了解从图稿确认到交付的流程。
+
+业务类别: 核心业务
+
+整理需求（不会自动发送）: https://actcreative.net/zh/?service=custom-props#contact
+
+案例参考: [Punggol Plaza Christmas Decorations, Singapore | ACT Creative](https://actcreative.net/case-studies/punggol-plaza-christmas-decorations-singapore/)
+
 ## 定制飞行气模与活动技术规划
 
 [Custom Flying Inflatables Singapore | Helium Balloons](https://actcreative.net/custom-flying-inflatables-singapore/)
 
 Custom flying inflatables for Singapore events: whales, mascots and branded helium forms. Explore real project videos, technical planning and site support.
 
-业务类别: 核心业务
+业务类别: 补充服务
 
 此服务详情目前仅提供英文；并非独立中文译页。
 

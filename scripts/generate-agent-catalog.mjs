@@ -16,6 +16,7 @@ const routes = [
   ['trade-show-booth-singapore', 'Singapore support for overseas exhibitors', '海外参展的新加坡落地支持', 'gitex-asia-hikvision-ezviz-booth-singapore'],
   ['custom-props-singapore', 'Individual custom props and display objects', '定制活动道具与品牌装置', 'kick-off-challenge-star-vista-singapore'],
   ['frp-sculpture-fabrication-singapore', 'Custom sculpture and multi-material fabrication', '玻璃钢、不锈钢及多材料雕塑', 'wings-of-art-barbie-runway-singapore'],
+  ['custom-inflatables-singapore', 'Custom inflatable event props, characters, festive displays and structures', '活动气模、角色道具、节庆装置及充气结构定制', 'punggol-plaza-christmas-decorations-singapore'],
   ['custom-flying-inflatables-singapore', 'Custom flying inflatables and technical event planning', '定制飞行气模与活动技术规划', 'sentosa-big-big-world-event-fabrication'],
   ['interactive-digital-display-singapore', 'Interactive screens and multimedia exhibition integration', '互动屏幕与多媒体展陈集成'],
   ['china-sourcing-agent', 'China supplier sourcing, samples and delivery coordination', '中国供应商采购、打样与交付协调', 'artbox-singapore-merchandise-materials'],
@@ -43,7 +44,7 @@ async function page(slug) {
 }
 
 const services = [];
-const coreServiceIds = ['custom-props-singapore', 'frp-sculpture-fabrication-singapore', 'custom-flying-inflatables-singapore', 'booth-design-build-singapore', 'event-fabrication-singapore', 'holiday-decorations-singapore', 'china-sourcing-agent'];
+const coreServiceIds = ['custom-props-singapore', 'frp-sculpture-fabrication-singapore', 'custom-inflatables-singapore', 'booth-design-build-singapore', 'event-fabrication-singapore', 'holiday-decorations-singapore', 'china-sourcing-agent'];
 for (const [slug, en, zh, evidenceSlug] of routes) {
   const english = await page(slug);
   let chinese = null;

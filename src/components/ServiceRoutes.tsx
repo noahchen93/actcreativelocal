@@ -14,7 +14,7 @@ const mobileNames: Record<string, [string, string]> = {
 const corePaths = [
   "/custom-props-singapore/",
   "/frp-sculpture-fabrication-singapore/",
-  "/custom-flying-inflatables-singapore/",
+  "/custom-inflatables-singapore/",
   "/booth-design-build-singapore/",
   "/event-fabrication-singapore/",
   "/holiday-decorations-singapore/",
@@ -29,9 +29,9 @@ const coreServices = corePaths.map(href => services.find(item => item.href === h
       description: "Custom sculpture production, packing and Singapore installation.",
       descriptionZh: "雕塑定制、制作协调、包装运输与新加坡安装。",
     },
-    "/custom-flying-inflatables-singapore/": {
+    "/custom-inflatables-singapore/": {
       en: "Custom inflatables", zh: "气模与充气装置",
-      hrefZh: href,
+      hrefZh: "/zh/custom-inflatables-singapore/",
       description: "Branded inflatable forms for events and displays, scoped to your site.",
       descriptionZh: "活动气模、品牌造型与充气展示装置，按场地条件规划。",
     },

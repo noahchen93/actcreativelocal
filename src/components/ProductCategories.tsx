@@ -66,8 +66,9 @@ const productCategories = [
   },
   {
     icon: Wind,
-    href: "/custom-flying-inflatables-singapore/",
-    linkLabel: { zh: "查看飞行气模案例与技术", en: "View flying inflatable systems" },
+    href: "/custom-inflatables-singapore/",
+    hrefZh: "/zh/custom-inflatables-singapore/",
+    linkLabel: { zh: "查看气模类型和案例", en: "Explore custom inflatables" },
     title: { zh: "充气气模装置", en: "Inflatable Structures" },
     description: { 
       zh: "各类充气气模定制，包括密闭式、开放式，多种尺寸和材料。可定制飘空气球、无人机广告气球等创意装置。",

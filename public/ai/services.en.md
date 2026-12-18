@@ -88,13 +88,25 @@ Source page modified: 2026-07-31
 
 Case reference: [Wings of Art Singapore | Butterfly Sculpture | ACT Creative](https://actcreative.net/case-studies/wings-of-art-barbie-runway-singapore/)
 
+## Custom inflatable event props, characters, festive displays and structures
+
+[Custom Inflatables Singapore | Event Props & Festive Displays](https://actcreative.net/custom-inflatables-singapore/)
+
+Explore custom inflatable props, festive displays, arches and flying inflatables for Singapore events. See workshop tests and on-site examples, then request a quote.
+
+Business role: Core service
+
+Prepare a brief (not sent automatically): https://actcreative.net/?service=custom-props#contact
+
+Case reference: [Punggol Plaza Christmas Decorations, Singapore | ACT Creative](https://actcreative.net/case-studies/punggol-plaza-christmas-decorations-singapore/)
+
 ## Custom flying inflatables and technical event planning
 
 [Custom Flying Inflatables Singapore | Helium Balloons](https://actcreative.net/custom-flying-inflatables-singapore/)
 
 Custom flying inflatables for Singapore events: whales, mascots and branded helium forms. Explore real project videos, technical planning and site support.
 
-Business role: Core service
+Business role: Additional service
 
 Prepare a brief (not sent automatically): https://actcreative.net/?service=custom-props#contact
 
